@@ -1,0 +1,18 @@
+{
+  "name": "loopcalc",
+  "version": "1.0.0",
+  "description": "Launch Loop Calculator - Keith Lofstrom's space launch concept, parameterized",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "tsc --noEmit && node --experimental-vm-modules node_modules/vitest/vitest.mjs run"
+  },
+  "keywords": ["space", "launch-loop", "physics", "calculator"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

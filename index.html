@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopCalc — Launch Loop Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>LoopCalc</h1>
+      <p class="subtitle">Launch Loop Calculator — Keith Lofstrom's space launch concept</p>
+    </header>
+
+    <main class="main">
+      <!-- Preset Selector -->
+      <section class="section preset-section">
+        <div class="select-group">
+          <label for="preset-select">Preset</label>
+          <div class="select-wrapper">
+            <select id="preset-select">
+              <option value="earth-reference">Earth Reference (Lofstrom paper)</option>
+              <option value="earth-leo">Earth LEO</option>
+              <option value="mars-surface">Mars Surface</option>
+              <option value="lunar-surface">Lunar Surface</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="columns">
+        <!-- Input Column -->
+        <div class="column inputs-column">
+          <h2>Inputs</h2>
+
+          <!-- Payload Parameters -->
+          <details class="section" open>
+            <summary>Payload</summary>
+            <div class="section-content">
+              <div class="input-group">
+                <label for="payload-mass">Payload Mass</label>
+                <div class="input-with-unit">
+                  <input type="number" id="payload-mass" step="100" value="5000">
+                  <span class="unit">kg</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="launch-velocity">Launch Velocity</label>
+                <div class="input-with-unit">
+                  <input type="number" id="launch-velocity" step="100" value="10500">
+                  <span class="unit">m/s</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="acceleration">Acceleration</label>
+                <div class="input-with-unit">
+                  <input type="number" id="acceleration" step="1" value="30">
+                  <span class="unit">m/s²</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Rotor Parameters -->
+          <details class="section" open>
+            <summary>Rotor</summary>
+            <div class="section-content">
+              <div class="input-group">
+                <label for="rotor-velocity">Rotor Velocity</label>
+                <div class="input-with-unit">
+                  <input type="number" id="rotor-velocity" step="100" value="14000">
+                  <span class="unit">m/s</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="rotor-radius">Rotor Radius</label>
+                <div class="input-with-unit">
+                  <input type="number" id="rotor-radius" step="0.001" value="0.025">
+                  <span class="unit">m</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="rotor-thickness">Wall Thickness</label>
+                <div class="input-with-unit">
+                  <input type="number" id="rotor-thickness" step="0.0001" value="0.0024">
+                  <span class="unit">m</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Geometry Parameters -->
+          <details class="section" open>
+            <summary>Geometry</summary>
+            <div class="section-content">
+              <div class="input-group">
+                <label for="target-density">Target Atm. Density</label>
+                <div class="input-with-unit">
+                  <input type="number" id="target-density" step="1e-6" value="1.9e-5">
+                  <span class="unit">kg/m³</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="incline-angle">Incline Angle</label>
+                <div class="input-with-unit">
+                  <input type="number" id="incline-angle" step="1" value="15">
+                  <span class="unit">°</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="deflector-accel">Deflector Accel</label>
+                <div class="input-with-unit">
+                  <input type="number" id="deflector-accel" step="100" value="14000">
+                  <span class="unit">m/s²</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Thermal Parameters -->
+          <details class="section">
+            <summary>Thermal</summary>
+            <div class="section-content">
+              <div class="input-group">
+                <label for="max-temp">Max Rotor Temp</label>
+                <div class="input-with-unit">
+                  <input type="number" id="max-temp" step="10" value="900">
+                  <span class="unit">K</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="ambient-temp">Ambient Temp</label>
+                <div class="input-with-unit">
+                  <input type="number" id="ambient-temp" step="10" value="250">
+                  <span class="unit">K</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Control Parameters -->
+          <details class="section">
+            <summary>Control</summary>
+            <div class="section-content">
+              <div class="input-group">
+                <label for="max-deflection">Max Deflection</label>
+                <div class="input-with-unit">
+                  <input type="number" id="max-deflection" step="0.001" value="0.005">
+                  <span class="unit">m</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="kappa">κ (Control Force)</label>
+                <div class="input-with-unit">
+                  <input type="number" id="kappa" step="0.1" value="0.5">
+                  <span class="unit"></span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Results Column -->
+        <div class="column results-column">
+          <h2>Results</h2>
+
+          <!-- Geometry Results -->
+          <details class="section" open>
+            <summary>Geometry</summary>
+            <div class="section-content">
+              <div class="derived-value">
+                <span class="derived-label">Deck Altitude</span>
+                <span class="derived-result" id="result-deck-altitude">—</span>
+                <span class="derived-unit">km</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Acceleration Path</span>
+                <span class="derived-result" id="result-accel-path">—</span>
+                <span class="derived-unit">km</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Deflector Radius</span>
+                <span class="derived-result" id="result-deflector-radius">—</span>
+                <span class="derived-unit">km</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Incline Length</span>
+                <span class="derived-result" id="result-incline-length">—</span>
+                <span class="derived-unit">km</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Total Rotor Path</span>
+                <span class="derived-result" id="result-rotor-path">—</span>
+                <span class="derived-unit">km</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Orbital Results -->
+          <details class="section" open>
+            <summary>Orbital Mechanics</summary>
+            <div class="section-content">
+              <div class="derived-value">
+                <span class="derived-label">Orbital Velocity (deck)</span>
+                <span class="derived-result" id="result-orbital-vel">—</span>
+                <span class="derived-unit">m/s</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Escape Velocity (deck)</span>
+                <span class="derived-result" id="result-escape-vel">—</span>
+                <span class="derived-unit">m/s</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Rotational Boost</span>
+                <span class="derived-result" id="result-rot-boost">—</span>
+                <span class="derived-unit">m/s</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Mass Results -->
+          <details class="section" open>
+            <summary>Mass Scaling</summary>
+            <div class="section-content">
+              <div class="derived-value">
+                <span class="derived-label">Rotor Mass</span>
+                <span class="derived-result" id="result-rotor-mass">—</span>
+                <span class="derived-unit">kg/m</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Track Mass</span>
+                <span class="derived-result" id="result-track-mass">—</span>
+                <span class="derived-unit">kg/m</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Track/Rotor Ratio</span>
+                <span class="derived-result" id="result-mass-ratio">—</span>
+                <span class="derived-unit"></span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Thermal Results -->
+          <details class="section" open>
+            <summary>Thermal</summary>
+            <div class="section-content">
+              <div class="derived-value">
+                <span class="derived-label">Temp Rise per Launch</span>
+                <span class="derived-result" id="result-temp-rise">—</span>
+                <span class="derived-unit">K</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Cooling Time</span>
+                <span class="derived-result" id="result-cooling-time">—</span>
+                <span class="derived-unit">s</span>
+              </div>
+              <div class="derived-value highlight">
+                <span class="derived-label">Max Launch Rate</span>
+                <span class="derived-result" id="result-max-rate">—</span>
+                <span class="derived-unit">veh/hr</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Power Results -->
+          <details class="section" open>
+            <summary>Power</summary>
+            <div class="section-content">
+              <div class="derived-value">
+                <span class="derived-label">Rotor ΔV per Launch</span>
+                <span class="derived-result" id="result-velocity-drop">—</span>
+                <span class="derived-unit">m/s</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Peak Launch Power</span>
+                <span class="derived-result" id="result-peak-power">—</span>
+                <span class="derived-unit">GW</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Standby Power</span>
+                <span class="derived-result" id="result-standby-power">—</span>
+                <span class="derived-unit">MW</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- System Mass Results -->
+          <details class="section" open>
+            <summary>System Mass</summary>
+            <div class="section-content">
+              <div class="derived-value">
+                <span class="derived-label">Total Rotor</span>
+                <span class="derived-result" id="result-total-rotor">—</span>
+                <span class="derived-unit">kt</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Total Track</span>
+                <span class="derived-result" id="result-total-track">—</span>
+                <span class="derived-unit">kt</span>
+              </div>
+              <div class="derived-value">
+                <span class="derived-label">Stations</span>
+                <span class="derived-result" id="result-stations">—</span>
+                <span class="derived-unit">kt</span>
+              </div>
+              <div class="derived-value highlight">
+                <span class="derived-label">System Total</span>
+                <span class="derived-result" id="result-system-total">—</span>
+                <span class="derived-unit">kt</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="validation-status" id="validation-status">
+        Validation: checking...
+      </div>
+      <p>Based on Keith Lofstrom's <a href="http://launchloop.com" target="_blank">Launch Loop</a> design</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
